@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "openproject-tool"
+version = "0.1.0"
+description = "Compact CLI for OpenProject API — compresses verbose HATEOAS responses into lean JSON for LLM consumption"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "click>=8.1",
+    "httpx>=0.27",
+    "python-dotenv>=1.0",
+    "rich>=13.0",
+    "isodate>=0.6",
+]
+
+[project.scripts]
+openproject-tool = "openproject_tool.cli:cli"
+
+[tool.hatch.build.targets.wheel]
+packages = ["openproject_tool"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
